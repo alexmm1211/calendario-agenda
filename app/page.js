@@ -146,6 +146,12 @@ export default function Home() {
   }
 
   function removeTask(taskId) {
+    const confirmed = window.confirm("¿Seguro que quieres borrar esta tarea?");
+
+    if (!confirmed) {
+      return;
+    }
+
     setTasksByDate((prev) => {
       const updatedTasks = (prev[selectedDateKey] ?? []).filter((task) => task.id !== taskId);
 
@@ -250,7 +256,7 @@ export default function Home() {
           ) : (
             selectedTasks.map((task) => (
               <article key={task.id} className="task-item">
-                <label>
+                <label className="task-content">
                   <input
                     type="checkbox"
                     checked={task.completed}
@@ -258,7 +264,13 @@ export default function Home() {
                   />
                   <span className={task.completed ? "task-done" : ""}>{task.text}</span>
                 </label>
-                <button type="button" className="delete-btn" onClick={() => removeTask(task.id)}>
+                <button
+                  type="button"
+                  className="delete-btn"
+                  aria-label="Eliminar tarea"
+                  title="Eliminar tarea"
+                  onClick={() => removeTask(task.id)}
+                >
                   Eliminar
                 </button>
               </article>

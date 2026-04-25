@@ -251,30 +251,38 @@ h2 {
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(87, 61, 42, 0.08);
+  align-items: center;
 }
 
-.task-item label {
+.task-content {
   display: flex;
   align-items: center;
   gap: 12px;
   flex: 1;
+  min-width: 0;
 }
 
 .task-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
+  flex-shrink: 0;
 }
 
 .task-done {
   text-decoration: line-through;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .delete-btn {
   background: #2f241f;
   color: white;
-  padding-inline: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .empty-state {
@@ -307,14 +315,16 @@ h2 {
     padding: 10px;
   }
 
-  .task-form-row,
-  .task-item {
+  .task-form-row {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .delete-btn,
   .task-form button {
     width: 100%;
+  }
+
+  .task-item {
+    gap: 10px;
   }
 }
